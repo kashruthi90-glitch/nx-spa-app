@@ -1,0 +1,20 @@
+/*
+ * Replace this with your own classes
+ *
+ * e.g.
+ * .container {
+ * }
+*/
+
+.accordion-main-container {
+    width: 20%;
+    .accordion-items {
+        border: 1px solid black;
+    }
+    .accordion-title {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        border-bottom: 1px solid black;
+    }
+}

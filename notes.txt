@@ -1,0 +1,43 @@
+# create nx workspace
+npx create-nx-workspace@latest nx-spa-app
+
+# add react
+npx nx add @nx/react
+
+# create react projects
+# create login microfrontend (use everything default options)
+npx nx g @nx/react:app app/login --routing --dry-run=false
+
+# create dashboard microfrontend (use everything default options - vite, 4200)
+npx nx g @nx/react:app app/dashboard --routing --dry-run=false
+
+# create product microfrontend (use everything default options - vite, 4200)
+npx nx g @nx/react:app app/products --routing --dry-run=false (bundler=vite, port=4200)
+
+# create shell microfrontend (use everything default options - vite, 4200)
+npx nx g @nx/react:app app/shell --routing --dry-run=false
+
+cd into app
+
+# convert shell microfrontend into host: (use bundler as rspack)
+npx nx g @nx/react:host shell --remotes=login,dashboard,products 
+
+# convert dashboard, product and login as remote
+npx nx g @nx/react:remote dashboard --host=shell
+npx nx g @nx/react:remote products --host=shell
+npx nx g @nx/react:remote login --host=shell
+
+# This automatically generates:
+# module-federation.config.js
+# webpack.config.js
+# remoteEntry.js
+# MF routing stubs
+
+# run all the microfrontends
+nx run-many --target=serve --projects=shell,login,dashboard,products --parallel
+
+# the port number at which microfrontend will run will be in rspack.config.js
+
+# creating UI library
+npx nx g @nx/react:library packages/ui --unitTestRunner=vitest --bundler=none
+

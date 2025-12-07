@@ -1,0 +1,34 @@
+{
+  "name": "login",
+  "version": "0.0.1",
+  "private": true,
+  "nx": {
+    "name": "login",
+    "targets": {
+      "serve": {
+        "options": {
+          "port": 4204
+        },
+        "dependsOn": [
+          "typecheck",
+          "shell:serve"
+        ]
+      },
+      "build": {
+        "dependsOn": [
+          "^build",
+          "typecheck"
+        ]
+      }
+    }
+  },
+  "exports": {
+    "./Module": {
+      "@nx-spa-app/source": "./src/remote-entry.ts",
+      "types": "./src/remote-entry.ts",
+      "import": "./src/remote-entry.ts",
+      "default": "./src/remote-entry.ts"
+    }
+  },
+  "types": "./src/remote-entry.ts"
+}

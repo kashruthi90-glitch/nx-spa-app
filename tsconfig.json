@@ -2,5 +2,21 @@
   "extends": "./tsconfig.base.json",
   "compileOnSave": false,
   "files": [],
-  "references": []
+  "references": [
+    {
+      "path": "./app/login"
+    },
+    {
+      "path": "./app/dashboard"
+    },
+    {
+      "path": "./app/products"
+    },
+    {
+      "path": "./app/shell"
+    },
+    {
+      "path": "./packages/ui"
+    }
+  ]
 }
