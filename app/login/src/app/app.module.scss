@@ -1,1 +1,32 @@
-/* Your styles goes here. */
+.signup-form{
+    &-container {
+        display:flex;
+        flex-direction:column;
+        align-items: center;
+        &-border {
+            width: 30%;
+            border: 1px solid black;
+            margin: 0.5rem;
+        }
+    }
+    &-header {
+        justify-self: center;
+    }
+}
+.register-btn {
+    justify-self: center;
+    margin: 1rem 0 2rem 0;
+}
+
+.login {
+    &-input-container {
+        display: flex;
+        flex-direction: column;
+        margin: 0.5rem;
+    }
+    &-input-box {
+        height: 2rem;
+        border-radius: 5px;
+        border: 1px solid black;
+    }
+}

@@ -41,3 +41,5 @@ nx run-many --target=serve --projects=shell,login,dashboard,products --parallel
 # creating UI library
 npx nx g @nx/react:library packages/ui --unitTestRunner=vitest --bundler=none
 
+#installing any npm package for any specific workspace 
+npm install react-hook-form --workspace=login

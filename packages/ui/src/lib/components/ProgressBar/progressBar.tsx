@@ -6,7 +6,7 @@ type Props = {
     totalInterval: number;
 }
 
-export default function ProgressBar(props: Props) {
+export function ProgressBar(props: Props) {
     const { stepToIncrement, totalInterval } = props;
     const ref = useRef<HTMLDivElement | null>(null);
 
@@ -38,3 +38,5 @@ export default function ProgressBar(props: Props) {
         </div>
     );
 }
+
+export default ProgressBar;

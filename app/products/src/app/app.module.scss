@@ -1,1 +1,64 @@
 /* Your styles goes here. */
+.product {
+    &-container {
+        height: 100vh;
+        display: flex;
+        flex-direction: row;
+        margin: 2rem;
+    }
+    &-filters {
+        width: 20%;
+        min-width: 20%;
+        flex-shrink: 0;
+        &-category {
+            display: flex;
+            flex-direction: column;
+            button {
+                width: fit-content;
+                border: none;
+                background-color: white;
+                margin: 1px;
+            }
+        }
+        &-color {
+            width: 1rem;
+            height: 1rem;
+            background-color: black;
+            border-radius: 50%;
+        }
+        &-color-container {
+            display: flex;
+            flex-direction: row;
+        }
+    }
+    &-main {
+        flex-grow: 1;
+        &-list {
+            display: flex;
+            justify-content: space-between;
+        }
+    }
+    &-item {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 0.5rem;
+        &-container {
+            display: flex;
+            flex-direction: column;
+            margin: 0.5rem;
+            background-color: rgb(237, 234, 234);
+        }
+        &-img {
+            img {
+                width: 100%;
+                height: 100%;
+            }
+        }
+        &-details {
+            display: flex;
+            justify-content: space-between;
+            margin: 0 1rem 0 1rem;
+            font-weight: 600;
+        }
+    }
+}
